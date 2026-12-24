@@ -3,6 +3,12 @@
 Running summary of the portfolio's current state. Keep this current, not historical
 (history lives in DECISIONS.md).
 
+> **2026-12-25: the home page is new.** `/` is `index.html` + `src/aibro` (plain JS): Suraj and Kai, his AI,
+> talk on a hill at 3am, the world falls, each project is a directed scene, morning and a contact form at the end.
+> Static files are in `assets/aibro`. `/work` and `/world` are still the React app, now served from `app.html`
+> (rewrites in `vercel.json`, `reactPages` in `vite.config.ts`). The old landing (`components/Home.tsx`, `src/site`)
+> is no longer routed. Everything below describes the older site.
+
 > **The site is now two things.** `/` is the document portfolio described in the
 > rest of this file. `/world` is a walkable 3D world added 2026-07-23. They share
 > content and tokens but deliberately differ on colour: a page wants one accent,

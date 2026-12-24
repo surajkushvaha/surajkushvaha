@@ -50,8 +50,19 @@ function apiDevServer(env: Record<string, string>): Plugin {
   }
 }
 
+/** `/work` and `/world` are the React app in app.html; vercel.json does the same in production. */
+const reactPages: Plugin = (() => {
+  const use = (s: { middlewares: { use(f: (req: { url?: string }, res: unknown, next: () => void) => void): unknown } }) => {
+    s.middlewares.use((req, _res, next) => {
+      if (/^\/(work|world)\/?(\?|$)/.test(req.url ?? '')) req.url = '/app.html'
+      next()
+    })
+  }
+  return { name: 'react-pages', configureServer: use, configurePreviewServer: use }
+})()
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), apiDevServer(loadEnv(mode, process.cwd(), ''))],
+  plugins: [reactPages, react(), apiDevServer(loadEnv(mode, process.cwd(), ''))],
   // absolute base so assets resolve on nested routes (e.g. /work) with
   // BrowserRouter; the site is served from the domain root on Vercel
   base: '/',
@@ -75,6 +86,7 @@ export default defineConfig(({ mode }) => ({
     },
   },
   build: {
-    target: 'es2020',
+    target: 'es2022',
+    rollupOptions: { input: ['index.html', 'app.html'] },
   },
 }))

@@ -3,41 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:," />
 
     <!-- Primary meta -->
-    <title>Suraj Kushvaha - Software Engineer · Angular, Rust & AI/3D Web</title>
+    <title>Suraj Kushvaha, software engineer</title>
     <meta
       name="description"
-      content="Suraj Kushvaha is a software engineer in Ahmedabad, India building production Angular frontends and Rust/Node.js backend microservices, plus an AI VTuber, custom OCR pipelines, and an AI architecture-design platform. Angular, TypeScript, Rust, Three.js, NestJS."
+      content="Suraj Kushvaha is a software engineer in Ahmedabad, India. It is three in the morning and he is talking to Kai, his AI. Listen in, and see what he builds: StreamMess, RevidGen, ProjectArch, Atelier, RepoLens and Disk Analyzer."
     />
     <meta name="author" content="Suraj Kushvaha" />
     <meta
       name="keywords"
-      content="Suraj Kushvaha, software engineer, Angular developer, Rust, TypeScript, NestJS, Three.js, AI VTuber, OCR, web accessibility, Ahmedabad, portfolio"
+      content="Suraj Kushvaha, software engineer, Angular developer, Rust, TypeScript, C++, NestJS, Three.js, OCR, web accessibility, Ahmedabad, portfolio"
     />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://surajkushvaha.vercel.app/" />
-    <meta name="theme-color" content="#121316" />
+    <meta name="theme-color" content="#061328" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Suraj Kushvaha" />
-    <meta property="og:title" content="Suraj Kushvaha - Software Engineer · Angular, Rust & AI/3D Web" />
+    <meta property="og:title" content="Suraj Kushvaha, software engineer" />
     <meta
       property="og:description"
-      content="Production Angular & backend microservices by day. AI VTubers, OCR pipelines, and an AI architecture-design platform by night. I'd rather build it from scratch than import it."
+      content="Suraj Kushvaha is a software engineer in Ahmedabad, India. It is three in the morning and he is talking to Kai, his AI. Listen in, and see what he builds: StreamMess, RevidGen, ProjectArch, Atelier, RepoLens and Disk Analyzer."
     />
     <meta property="og:url" content="https://surajkushvaha.vercel.app/" />
     <meta property="og:image" content="https://surajkushvaha.vercel.app/og-image.png" />
-    <meta property="og:image:alt" content="Suraj Kushvaha, abstract line illustration of a wireframe avatar, a circuit, and a code bracket" />
+    <meta property="og:image:alt" content="Suraj and Kai, his AI, sitting on a moonlit hill" />
     <meta property="og:locale" content="en_US" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Suraj Kushvaha - Software Engineer · Angular, Rust & AI/3D Web" />
+    <meta name="twitter:title" content="Suraj Kushvaha, software engineer" />
     <meta
       name="twitter:description"
-      content="Production Angular & backend microservices by day. AI VTubers, OCR pipelines, and an AI architecture-design platform by night."
+      content="Suraj Kushvaha is a software engineer in Ahmedabad, India. It is three in the morning and he is talking to Kai, his AI. Listen in, and see what he builds: StreamMess, RevidGen, ProjectArch, Atelier, RepoLens and Disk Analyzer."
     />
     <meta name="twitter:image" content="https://surajkushvaha.vercel.app/og-image.png" />
     <meta name="twitter:image:alt" content="Suraj Kushvaha portfolio" />
@@ -55,10 +56,7 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Sometype+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
     <!-- Structured data: who Suraj is, the site, an answer-first FAQ (for AI
          answer engines / GEO), and the project list. -->
@@ -99,7 +97,7 @@
               "Backend microservices",
               "Kafka",
               "Elasticsearch",
-              "AI VTubers",
+              "C++",
               "Generative AI"
             ],
             "sameAs": [
@@ -147,7 +145,7 @@
                 "name": "What does Suraj Kushvaha build?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "He builds an AI-assisted architecture-design platform (ProjectArch), an autonomous AI VTuber with a real-time 3D VRM avatar (Jessica), custom OCR pipelines and models, a published TypeScript logging library, RepoLens (a tool to explore any GitHub codebase as an interactive map and ask questions about it in plain language), and a published 2D game (Dharmshankara)."
+                  "text": "He builds StreamMess (a live streaming and recording studio for Windows in native C++), RevidGen (turns an idea, a script or a recording into an edited video), ProjectArch (draw your land, get a floor plan and a 3D house), Atelier (a native desktop app for Claude Code), RepoLens (explore any GitHub codebase as an interactive map), Disk Analyzer (a native Windows disk and package tool), OCR services, a published TypeScript logging library, and a published 2D game (Dharmshankara)."
                 }
               },
               {
@@ -172,17 +170,6 @@
       }
     </script>
 
-    <script>
-      // set theme before paint to avoid a flash of the wrong mode
-      ;(function () {
-        var stored = localStorage.getItem('theme')
-        var dark =
-          stored === 'dark' ||
-          (stored !== 'light' &&
-            window.matchMedia('(prefers-color-scheme: dark)').matches)
-        if (dark) document.documentElement.classList.add('dark')
-      })()
-    </script>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Q346YLML3V"></script>
     <script>
@@ -208,75 +195,38 @@
         y.parentNode.insertBefore(t, y)
       })(window, document, 'clarity', 'script', 'xnh34v4w5o')
     </script>
-
-    <!-- Critical CSS: avoid a white flash and style the pre-hydration SEO
-         shell so it reads as intentional if seen. React replaces #root on
-         mount, so users get the full app; crawlers and AI answer engines that
-         don't run JS still get real, indexable content. -->
-    <style>
-      html { background: #ffffff; }
-      html.dark { background: #09090b; }
-      .seo-shell {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 64px 24px;
-        font-family: 'Inter', system-ui, sans-serif;
-        color: #3f3f46;
-        line-height: 1.6;
-      }
-      html.dark .seo-shell { color: #a1a1aa; }
-      .seo-shell h1 { font-size: 28px; color: #09090b; margin-bottom: 8px; }
-      .seo-shell h2 { font-size: 15px; font-weight: 600; margin: 24px 0 8px; color: #18181b; }
-      html.dark .seo-shell h1 { color: #fafafa; }
-      html.dark .seo-shell h2 { color: #e4e4e7; }
-      .seo-shell a { color: #7c3aed; }
-      .seo-shell ul { padding-left: 18px; }
-    </style>
+    <link rel="stylesheet" href="/src/aibro/style.css" />
   </head>
   <body>
-    <div id="root">
-      <!-- Pre-hydration content shell: real, crawlable text mirroring the app.
-           Replaced by React on mount. -->
-      <div class="seo-shell">
-        <h1>Suraj Kushvaha - Software Engineer</h1>
-        <p>
-          Angular &amp; systems programming, AI/3D web. Based in Ahmedabad,
-          India. I build production frontend architecture and backend
-          microservices for a living, and chase weirder ideas (AI VTubers,
-          OCR pipelines, an architecture-design tool, the occasional
-          rage-game) on my own time. I'd rather build something from scratch
-          than reach for a library, just to understand how it works underneath.
-        </p>
-
-        <h2>What I'm building</h2>
-        <ul>
-          <li>ProjectArch: an AI-assisted architectural design platform for the Indian market.</li>
-          <li><a href="https://github.com/thanksforfree/jessica">Jessica</a>: an autonomous AI VTuber with a real-time 3D VRM avatar.</li>
-          <li><a href="https://repo-lens-one.vercel.app">RepoLens</a>: explore any GitHub codebase as a living, interactive map and ask questions about it in plain language (<a href="https://repo-lens-one.vercel.app">live</a>, <a href="https://github.com/surajkushvaha/RepoLens">code</a>).</li>
-          <li><a href="https://github.com/surajkushvaha/projectK">projectK</a>: an Angular + NestJS document management &amp; viewer platform.</li>
-          <li><a href="https://github.com/surajkushvaha/ocr_microservice">OCR microservice</a>: FastAPI + PaddleOCR document intelligence.</li>
-          <li><a href="https://github.com/surajkushvaha/ecommerce-backend">ecommerce-backend</a>: a modular NestJS e-commerce API.</li>
-          <li><a href="https://github.com/surajkushvaha/colored-beautiful-logger">colored-beautiful-logger</a>: a published TypeScript logging library.</li>
-          <li><a href="https://theworstgamecompany.itch.io/dharmshankara">Dharmshankara</a>: a published 2D parody rage-game, Tauri-packaged.</li>
-        </ul>
-
-        <h2>Tech stack</h2>
-        <p>
-          TypeScript, Angular, Three.js, Node.js, NestJS, Rust, Python,
-          PostgreSQL, Prisma, Docker, Kafka, Elasticsearch, Redis. Specialties:
-          web accessibility (WCAG 2.2), PDF/OCR pipelines, and 3D/VRM web.
-        </p>
-
-        <h2>Contact</h2>
-        <p>
-          Email <a href="mailto:suraj04patel@gmail.com">suraj04patel@gmail.com</a>,
-          <a href="https://www.linkedin.com/in/surajkushvaha">LinkedIn</a>,
-          <a href="https://github.com/surajkushvaha">GitHub</a>,
-          <a href="https://x.com/surajkushvaha0">X</a>, or
-          <a href="https://bio.link/surajkushvaha">bio.link</a>.
-        </p>
-      </div>
-    </div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
-</html>
+<canvas id="sky" aria-hidden="true"></canvas><canvas id="c" aria-hidden="true"></canvas>
+<header><a href="#top" class="me">Suraj Kushvaha</a><nav><a href="#work" id="skip">Skip to work</a><button id="snd" aria-pressed="false">Sound off</button></nav></header>
+<div id="capS" class="cap s"></div><div id="capA" class="cap a"></div>
+<p id="live" class="sr" aria-live="polite"></p>
+<main>
+<section id="top"><div id="gate"><h1>Suraj Kushvaha</h1><p>Software engineer. It is three in the morning and I am talking to Kai, my AI. Come sit with us.</p><button id="go">Listen in</button></div></section>
+<section class="gap"></section>
+<section class="fall" id="work" data-part="streammess"><figure><img src="/aibro/img/streammess.jpg" alt="StreamMess, a dark streaming studio with a live game, camera and chat"></figure><div><h2>StreamMess</h2><p>A live streaming and recording studio for Windows. Wide and vertical video from one scene, written in native C++.</p></div></section>
+<section class="fall" data-part="revidgen"><figure><img src="/aibro/img/revidgen.jpg" alt="RevidGen home screen asking what should we make, with finished videos below"></figure><div><h2>RevidGen</h2><p>Give it an idea, a script or a recording, in any language. You approve the script, it hands back an edited video.</p></div></section>
+<section class="fall" data-part="projectarch"><figure><img src="/aibro/img/arch-3d-new.jpg" alt="A 3D house generated by ProjectArch"><img class="two" src="/aibro/img/arch-plan-new.jpg" alt="The floor plan behind a generated house"></figure><div><h2>ProjectArch</h2><p>Draw your land on a map, answer a few questions, and pick a floor plan. Then walk around it in 3D.</p></div></section>
+<section class="fall" data-part="atelier"><figure><img src="/aibro/img/atelier-dark.jpg" alt="Atelier, a desktop app for Claude Code"></figure><div><h2>Atelier</h2><p>A native desktop home for Claude Code, built in C++ and Dear ImGui because a terminal was not enough.</p></div></section>
+<section class="fall" data-part="repolens"><figure><img src="/aibro/img/repolens.jpg" alt="RepoLens home page"></figure><div><h2>RepoLens</h2><p>Paste a GitHub repo and explore it as a map. Ask it questions in plain language.</p><a href="https://repo-lens-one.vercel.app">Open RepoLens</a></div></section>
+<section class="fall" data-part="disk"><figure><img src="/aibro/img/disk.jpg" alt="Disk Analyzer showing a folder as a list and a coloured treemap"></figure><div><h2>Disk Analyzer</h2><p>See what is filling your disk, clear out old caches, and manage your packages. One small native Windows app in C++.</p></div></section>
+<section class="fall job" data-part="asite"><div><h2>Asite</h2><p>Ahmedabad, February 2023 to now.</p><ol>
+<li><b>Software Engineer</b><span>Rust services for auth, payments, Kafka and search. Led the Angular 19 migration.</span></li>
+<li><b>Associate Software Engineer</b><span>Built the accessibility service used across the whole product.</span></li>
+<li><b>Trainee Software Engineer</b><span>PDF viewer, OCR text extraction and document conversion.</span></li>
+<li><b>UI Intern</b><span>Angular components.</span></li></ol></div></section>
+<section class="fall job many" data-part="broken"><div><h2>Broken, for now</h2><p>No names yet, just the ideas.</p><ol>
+<li><b>A made-up streamer</b><span>A character who reads the chat, answers out loud, and moves while she talks.</span></li>
+<li><b>A body that listens</b><span>She hears the feeling in your words and picks her own movement.</span></li>
+<li><b>A room to finish a novel</b><span>AI writes it, helps, or stays out.</span></li>
+<li><b>A friend who can forget</b><span>Remembers what you tell it. Deletes everything the moment you ask.</span></li>
+<li><b>Music made of maths</b><span>Chaos, Fibonacci, pendulums, as songs.</span></li></ol></div></section>
+<section class="fall job more" data-part="small"><div><h2>Smaller pieces</h2><ol>
+<li><a href="https://theworstgamecompany.itch.io/dharmshankara"><b>Dharmshankara</b></a><span>A game, finished and released.</span></li>
+<li><a href="https://github.com/surajkushvaha/ocr_microservice"><b>ocr_microservice</b></a><span>Pulls text out of documents.</span></li>
+<li><a href="https://github.com/surajkushvaha/colored-beautiful-logger"><b>colored-beautiful-logger</b></a><span>Logs you can actually read.</span></li></ol></div></section>
+<section class="gap2"></section>
+<section id="end"><div><h2>Don't ask me about him.<br>Ask him.</h2><form id="ask"><label for="idea">Your turn. What are we building?</label><div><input id="idea" name="idea" required maxlength="600" autocomplete="off" placeholder="A strange little app that..."><button class="btn">Send to Suraj</button></div></form>
+<p class="links"><a href="https://github.com/surajkushvaha">GitHub</a><a href="https://www.linkedin.com/in/surajkushvaha">LinkedIn</a><a href="https://surajkushvaha.hashnode.dev">Writing</a><small>Voice by ElevenLabs</small></p></div></section>
+</main><script type="module" src="/src/aibro/main.js"></script></body></html>

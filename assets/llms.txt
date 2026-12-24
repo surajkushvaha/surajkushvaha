@@ -9,20 +9,23 @@
 
 ## About
 
-By day, Suraj builds production Angular frontend architecture and Node.js/Rust backend microservices in the SaaS world, with deep experience in web accessibility (WCAG) and PDF/document tooling. By night, he builds complete systems from scratch: AI VTubers, custom OCR pipelines, an AI architecture-design platform, and a published game. He has also done research most people skip: training custom OCR models (Detectron2, Mask R-CNN, PyTorch ViTs) instead of calling an API, prototyping a fully local AI-companion animation pipeline over 2,000+ motion-capture clips, and building his own review and test-generation tooling for AI coding assistants.
+By day, Suraj builds production Angular frontend architecture and Node.js/Rust backend microservices in the SaaS world, with deep experience in web accessibility (WCAG) and PDF/document tooling. By night, he builds complete systems from scratch: a streaming studio, an automatic video editor, an architecture-design tool, custom OCR pipelines, and a published game. He has also done research most people skip: training custom OCR models (Detectron2, Mask R-CNN, PyTorch ViTs) instead of calling an API, prototyping a fully local AI-companion animation pipeline over 2,000+ motion-capture clips, and building his own review and test-generation tooling for AI coding assistants.
 
 ## Tech stack
 
 - Frontend: TypeScript, Angular (17-19: standalone components, signals, OnPush), Three.js, HTML/CSS/SCSS
-- Backend: Node.js, NestJS, Rust, Python
+- Backend: Node.js, NestJS, Rust, Python, C++
 - Data & infra: PostgreSQL, Prisma, Docker, Kafka, Elasticsearch, Redis, Supabase
 - Specialties: web accessibility (WCAG 2.2), PDF/OCR pipelines (Apryse/PDFTron, PaddleOCR), 3D/VRM web (GLTF/FBX), Tauri desktop packaging
 - AI/ML: Gemini API, Vercel AI SDK, PyTorch, Detectron2, vector search, Ollama / local LLMs, MCP
 
 ## Projects
 
-- [ProjectArch](https://surajkushvaha.vercel.app/): AI-assisted architectural design platform for the Indian market. Map-based land drawing (Leaflet/Mapbox + OSM Overpass), a custom DCR/zoning rule engine, AI-generated 2D floor plans, and 3D extrusion with Three.js. (Private, in development.)
-- [Jessica](https://github.com/thanksforfree/jessica): Autonomous AI VTuber with a real-time 3D VRM avatar driven by the Gemini API, a mood/expression/gesture state machine, and live YouTube chat + donation reactions.
+- StreamMess: live streaming and recording studio for Windows. Wide and vertical video from one scene, in native C++.
+- RevidGen: give it an idea, a script or a recording in any language, approve the script, get an edited video back.
+- ProjectArch: draw your land on a map, answer a few questions, pick a floor plan, walk around the house in 3D. (Private, in development.)
+- Atelier: a native desktop home for Claude Code, in C++ and Dear ImGui.
+- Disk Analyzer: shows what fills a disk, clears old caches and manages packages. Native Windows app in C++.
 - [RepoLens](https://repo-lens-one.vercel.app): Explore any GitHub codebase as a living, interactive map instead of a static folder tree. Paste a repo, fly through its architecture, and ask questions in plain language. Built with Next.js and the Vercel AI SDK (Claude). Live: https://repo-lens-one.vercel.app · Code: https://github.com/surajkushvaha/RepoLens
 - [projectK](https://github.com/surajkushvaha/projectK): Document management & viewer platform. Angular + NestJS + Apryse/PDFTron WebViewer with role-based access control.
 - [ecommerce-backend](https://github.com/surajkushvaha/ecommerce-backend): Modular NestJS e-commerce API with auth, cart, orders, payments, Prisma ORM, JWT/Passport, and e2e tests.

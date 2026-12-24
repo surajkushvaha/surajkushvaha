@@ -1,6 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
-import Home from './components/Home'
 import Work from './components/Work'
 import CommandPalette from './components/CommandPalette'
 import ScrollProgress from './components/ScrollProgress'
@@ -10,6 +9,12 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 // The world is a separate chunk on purpose. R3F, drei and the scene are a
 // large payload, and nobody landing on the document site should pay for it.
 const World = lazy(() => import('./world/World'))
+
+// "/" is its own page (index.html, src/aibro), so a client-side link to it has to load it
+function Leave() {
+  useEffect(() => window.location.reload(), [])
+  return null
+}
 
 export default function App() {
   const { dark, toggle } = useTheme()
@@ -31,16 +36,7 @@ export default function App() {
     <BrowserRouter>
       <ScrollProgress />
       <Routes>
-        <Route
-          path="/"
-          element={
-            <Home
-              dark={dark}
-              toggle={toggle}
-              onOpenPalette={() => setPaletteOpen(true)}
-            />
-          }
-        />
+        <Route path="/" element={<Leave />} />
         <Route path="/work" element={<Work dark={dark} toggle={toggle} />} />
         <Route
           path="/world"

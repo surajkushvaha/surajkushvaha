@@ -1,21 +1,23 @@
 <div align="center">
 
-<img src="assets/banner.png" alt="" width="100%">
+<a href="https://surajkushvaha.vercel.app"><img src="assets/banner.png" alt="Suraj and Kai, his AI, sitting on a moonlit hill" width="100%"></a>
 
 [![Github](https://img.shields.io/github/followers/surajkushvaha?label=Follow&style=social)](https://github.com/surajkushvaha)
 ![](https://visitor-badge.laobi.icu/badge?page_id=surajkushvaha.surajkushvaha)
 # Hi, I'm Suraj 👋
 
-### Software Engineer · Angular & Systems Programming · AI/3D Web
+### Software Engineer · Angular, Rust, C++ · AI/3D Web
+
+**[It is three in the morning and I am talking to my AI. Come sit with us.](https://surajkushvaha.vercel.app)**
 
 </div>
 
-I build production frontend architecture and backend microservices for a living, and chase weirder ideas — AI VTubers, OCR pipelines, architecture-design tools, the occasional rage-game — on my own time. I'd rather build something from scratch than reach for a library, just to understand how it actually works underneath.
+I build production frontends and backend services for a living, and stranger things at night: a streaming studio, a video editor that edits itself, a tool that draws your house. I would rather build something from scratch than reach for a library, just to understand how it works underneath.
 
-- 🏗️ Currently building **[ProjectArch](https://github.com/surajkushvaha)** — an AI-assisted architectural design platform for the Indian market (map → zoning analysis → AI-generated 2D/3D output)
-- 🤖 Also building **[Jessica](https://github.com/thanksforfree/jessica)** — an autonomous AI VTuber with a real-time 3D VRM avatar, Gemini-driven persona, and live YouTube chat integration
-- 🦀 Currently learning **Rust** for systems-level and performance-oriented programming
-- 📦 Maintain **[colored-beautiful-logger](https://github.com/surajkushvaha/colored-beautiful-logger)**, a published npm logging package
+- 🎬 Building **RevidGen**: give it an idea, a script or a recording, and it hands back an edited video
+- 🏗️ Building **ProjectArch**: draw your land on a map, pick a floor plan, walk around the house in 3D
+- 🦀 Writing **Rust** services at work, and native **C++** apps at home
+- 🌙 A few ideas are still broken: a made-up streamer, a friend who can forget, music made of maths. They are on the [site](https://surajkushvaha.vercel.app) too
 - 💬 Ask me about Angular architecture, web accessibility (WCAG), or PDF/OCR pipelines
 
 <br>
@@ -27,6 +29,7 @@ I build production frontend architecture and backend microservices for a living,
 ![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=for-the-badge&logo=nestjs&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)
 ![Rust](https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=white)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=cplusplus&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
 ![Tauri](https://img.shields.io/badge/Tauri-FFC131?style=for-the-badge&logo=tauri&logoColor=black)
@@ -39,13 +42,16 @@ I build production frontend architecture and backend microservices for a living,
 
 | Project | What it is |
 |---|---|
-| 🏗️ **ProjectArch** *(private)* | AI-powered architectural design platform — map-based land drawing → zoning/DCR compliance → AI-generated 2D layouts → 3D rendering |
-| 🤖 **[Jessica](https://github.com/thanksforfree/jessica)** | Autonomous AI VTuber — real-time VRM avatar, Gemini-driven persona, live YouTube chat & donation reactions |
-| 🔎 **[RepoLens](https://repo-lens-one.vercel.app)** | Explore any GitHub codebase as a living, interactive map — paste a repo, fly through its architecture, and ask questions in plain language (Next.js + Vercel AI SDK). [Live](https://repo-lens-one.vercel.app) · [Code](https://github.com/surajkushvaha/RepoLens) |
-| 📄 **[projectK](https://github.com/surajkushvaha/projectK)** | Document management & viewer platform — Angular + NestJS + PDFTron WebViewer, role-based access control |
-| 🛒 **[ecommerce-backend](https://github.com/surajkushvaha/ecommerce-backend)** | Modular NestJS e-commerce API — auth, cart, orders, payments, Prisma ORM |
+| 📡 **StreamMess** | A live streaming and recording studio for Windows. Wide and vertical video from one scene, in native C++ |
+| 🎬 **RevidGen** | An idea, a script or a recording in, an edited video out. You approve the script first |
+| 🏗️ **ProjectArch** *(private)* | Draw your land on a map, answer a few questions, pick a floor plan, then walk around it in 3D |
+| 🖥️ **Atelier** | A native desktop home for Claude Code, in C++ and Dear ImGui |
+| 💽 **Disk Analyzer** | See what fills your disk, clear old caches, manage packages. One small native Windows app in C++ |
+| 🔎 **[RepoLens](https://repo-lens-one.vercel.app)** | Explore any GitHub codebase as a living, interactive map: paste a repo, fly through its architecture, and ask questions in plain language (Next.js + Vercel AI SDK). [Live](https://repo-lens-one.vercel.app) · [Code](https://github.com/surajkushvaha/RepoLens) |
+| 📄 **[projectK](https://github.com/surajkushvaha/projectK)** | Document management & viewer platform: Angular + NestJS + PDFTron WebViewer, role-based access control |
+| 🛒 **[ecommerce-backend](https://github.com/surajkushvaha/ecommerce-backend)** | Modular NestJS e-commerce API: auth, cart, orders, payments, Prisma ORM |
 | 🔍 **[ocr_microservice](https://github.com/surajkushvaha/ocr_microservice)** | FastAPI + PaddleOCR document intelligence service with async Celery/Redis processing |
-| 🪵 **[colored-beautiful-logger](https://github.com/surajkushvaha/colored-beautiful-logger)** | Published TypeScript logging library — log levels, file rotation, custom colored output |
+| 🪵 **[colored-beautiful-logger](https://github.com/surajkushvaha/colored-beautiful-logger)** | Published TypeScript logging library: log levels, file rotation, custom colored output |
 | 🎮 **[Dharmshankara](https://theworstgamecompany.itch.io/dharmshankara)** | A published 2D parody/rage-game, packaged with Tauri for Web, Windows & Android |
 
 <br>
@@ -66,9 +72,17 @@ I build production frontend architecture and backend microservices for a living,
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/surajkushvaha)
 [![Email](https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=white)](mailto:suraj04patel@gmail.com)
 
+<br>
 
+<details>
+<summary>About this repo</summary>
 
+The site at [surajkushvaha.vercel.app](https://surajkushvaha.vercel.app). `index.html` and `src/aibro` are the home page: a voiced story in three.js, a WebGL sky and canvas, where every project is a scene that follows the conversation. `/work` and `/world` are the older React pages.
 
+```
+npm install
+npm run dev
+```
 
-
-
+Characters are VRoid sample models. Voices by ElevenLabs.
+</details>

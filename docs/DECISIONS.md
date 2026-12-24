@@ -400,3 +400,9 @@ durable aesthetic instruction in the whole conversation.
 `RobotVoice.tsx`, `useAmbient.ts`, `src/styles/stage.css`, `voice.css`,
 `components/Home.tsx`, `world/Terrain.tsx`, `api/ask.ts`,
 `scripts/check_camera_path.mjs`, `docs/ART_DIRECTION.md`.
+
+## [2026-12-25] New home page: a conversation with Kai
+**Context:** Suraj disliked the previous landing, the robot and three first-screen drafts. The idea is his: he and his AI talk, and the portfolio is what happens.
+**Decision:** a standalone page (`index.html`, `src/aibro`) instead of a React route, because it is one canvas and one timeline. Voices are prerecorded mp3 files, so no API key ships. Models are cut from 34 MB to 2.5 MB (1024px webp textures, gzip, unpacked in the browser).
+**Rejected:** code-drawn 2D characters, a glowing cursor as the AI, random drifting background decoration, a flat ground wall.
+**Files touched:** `index.html`, `app.html`, `src/aibro/*`, `assets/aibro/*`, `src/App.tsx`, `vite.config.ts`, `vercel.json`, `README.md`, `assets/llms.txt`
