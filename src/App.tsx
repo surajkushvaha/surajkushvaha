@@ -2,7 +2,6 @@ import { lazy, Suspense, useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import Work from './components/Work'
 import CommandPalette from './components/CommandPalette'
-import ScrollProgress from './components/ScrollProgress'
 import { useTheme } from './hooks/useTheme'
 import { useSmoothScroll } from './hooks/useSmoothScroll'
 
@@ -34,7 +33,6 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <ScrollProgress />
       <Routes>
         <Route path="/" element={<Leave />} />
         <Route path="/work" element={<Work dark={dark} toggle={toggle} />} />

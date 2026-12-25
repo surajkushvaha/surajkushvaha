@@ -1,341 +1,277 @@
-/* The world's HUD. Deliberately scoped under .world so none of it can leak
-   into the document site, which shares the same token names. */
-
-.world {
+/* The world speaks the home page's language: same type, same ink, no panels. */
+.w {
+  /* the sky decides day or night here, not the saved theme */
+  --ink: #f2f9ff;
+  --deep: #0e2a44;
+  --shade: #08263f;
   position: fixed;
   inset: 0;
-  background: #e2ecf2;
   overflow: hidden;
-
-  /* The world is always daylight: it is a white architectural model on a
-     table, and that is a fixed fact about the scene rather than a theme
-     preference. It pins its own tokens rather than inheriting the document's,
-     so flipping the site to dark mode cannot paint pale text onto this pale
-     ground. */
-  --fg: #1e2228;
-  --fg-muted: #5c626c;
-  --border: #c9cdd4;
-  --panel: rgba(250, 252, 253, 0.92);
-  --accent: #2f8f86;
-  /* Read by Robot.tsx from this element, not :root. The player is the one dark
-     object on a light island, so it never disappears into the ground. */
-  --figure: #3d434c;
-  color: var(--fg);
+  background: linear-gradient(#06142a, #0d3a5c 50%, #2b8094);
+  color: var(--ink);
+  font: 400 18px/1.5 'Bricolage Grotesque', system-ui, sans-serif;
+  text-shadow: 0 0 14px var(--shade), 0 0 3px var(--shade);
 }
-
-/* The vignette. It used to be a screen-space post pass; on WebGPU the post
-   chain is a single AO node graph, and spending a whole render target just to
-   darken the corners would be silly when one gradient does it for free. */
-.world::after {
-  content: '';
+.w.dawn {
+  color: var(--deep);
+  text-shadow: 0 0 10px #eaf8ff, 0 0 3px #eaf8ff;
+}
+.w button { text-shadow: inherit; }
+.w-view, .w-view canvas {
   position: absolute;
   inset: 0;
-  z-index: 5;
-  pointer-events: none;
-  background: radial-gradient(
-    ellipse at center,
-    transparent 42%,
-    rgba(28, 42, 56, 0.16) 78%,
-    rgba(28, 42, 56, 0.3) 100%
-  );
-}
-
-.world-canvas {
   display: block;
-  width: 100%;
-  height: 100%;
   touch-action: none;
-  cursor: grab;
 }
-.world-canvas:active {
-  cursor: grabbing;
-}
+.w-view { cursor: grab; }
+.w-view:active { cursor: grabbing; }
 
-.w-hud {
-  position: fixed;
-  z-index: 10;
+/* the grass is busy, so the words get a darker patch of it to sit on */
+.w.on::after {
+  content: '';
+  position: absolute;
+  inset: 48% 0 0;
+  z-index: 1;
+  background: linear-gradient(transparent, rgb(4 28 44 / 0.62));
   pointer-events: none;
 }
+.w.dawn.on::after { background: linear-gradient(transparent, rgb(226 246 246 / 0.72)); }
 
-/* ---------- current zone ---------- */
-/* The HUD floats over a scene whose brightness changes as you walk, so plain
-   dark text is legible over the ground and lost the moment a shadowed facade
-   passes behind it. A soft light halo keeps it readable over anything without
-   putting a visible box on screen. */
-/* ---------- the way out ---------- */
-.w-exit {
-  top: 1.4rem;
-  left: 1.5rem;
-  pointer-events: auto;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--fg-muted);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.4rem 0.7rem;
-  transition: color 0.15s ease, border-color 0.15s ease;
+/* the moon wanders behind the menu; keep the words readable over it */
+.w::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 116px;
+  background: linear-gradient(rgba(5, 30, 48, 0.78), rgba(5, 30, 48, 0.5) 45%, transparent);
+  pointer-events: none;
 }
-.w-exit:hover,
-.w-exit:focus-visible {
-  color: var(--fg);
-  border-color: var(--fg-muted);
-}
+.w.dawn::before { background: linear-gradient(rgba(222, 243, 250, 0.8), transparent); }
 
-.w-zone {
-  top: 4.4rem;
-  left: 1.5rem;
-  text-shadow: 0 1px 10px rgba(245, 244, 241, 0.95), 0 0 22px rgba(245, 244, 241, 0.8);
-}
-.w-zone span {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.7rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-}
-.w-zone b {
-  display: block;
-  font-family: var(--display);
-  font-size: 1.5rem;
-  font-weight: 620;
-  letter-spacing: -0.02em;
-  margin-top: 0.15rem;
-  color: var(--fg);
-}
-
-/* ---------- teleport bar: the escape hatch for anyone who will not walk ---------- */
-.w-nav {
-  top: 1.5rem;
-  right: 1.5rem;
+.w-top {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 3;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 0.4rem;
-  max-width: 60vw;
+  justify-content: space-between;
+  padding: 14px 32px;
+  font-weight: 500;
+  font-size: 16px;
+  pointer-events: none;
+}
+.w-top nav { display: flex; gap: 24px; }
+.w-top a, .w-top button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  text-decoration: none;
   pointer-events: auto;
 }
-.w-nav button {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--fg-muted);
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.42rem 0.7rem;
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease;
+.w .w-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 28px;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--deep);
+  font-weight: 600;
+  text-decoration: none;
+  text-shadow: none;
+  transition: transform 0.16s cubic-bezier(0.23, 1, 0.32, 1);
 }
-.w-nav button:hover {
-  color: var(--fg);
-  border-color: var(--fg-muted);
-}
-.w-nav button[aria-current='true'] {
-  color: var(--accent);
-  border-color: var(--accent);
-}
+.w.dawn .w-btn { background: var(--deep); color: var(--ink); }
+.w .w-btn:active { transform: scale(0.97); }
 
-/* ---------- Cuty ---------- */
-.w-talk {
-  left: 50%;
-  bottom: 4.2rem;
-  transform: translateX(-50%) translateY(8px);
-  width: min(40rem, calc(100vw - 3rem));
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--accent);
-  border-radius: 10px;
-  padding: 0.95rem 1.2rem;
-  opacity: 0;
-  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.23, 1, 0.32, 1);
+.w-gate {
+  position: absolute;
+  z-index: 2;
+  left: 32px;
+  top: 20vh;
+  max-width: 440px;
 }
-.w-talk.on {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0);
+.w-gate h1 {
+  font-size: clamp(40px, 4.6vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  text-wrap: balance;
 }
-.w-talk .who {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.3rem;
-}
-.w-talk p {
-  margin: 0;
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--fg);
-}
+.w-gate p { margin: 16px 0 24px; text-wrap: pretty; }
 
-/* ---------- zone detail ---------- */
-.w-panel {
-  right: 1.5rem;
-  bottom: 1.5rem;
-  width: min(23rem, calc(100vw - 3rem));
-  max-height: 58vh;
-  overflow-y: auto;
-  background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 1.1rem 1.3rem;
+.w-text {
+  position: absolute;
+  z-index: 2;
+  bottom: 34px;
+  width: min(420px, 42vw);
+  pointer-events: none;
+  animation: w-in 0.5s cubic-bezier(0.23, 1, 0.32, 1) both;
+}
+.w-text.right { right: 6vw; }
+.w-text.left { left: 32px; }
+.w-text h2 {
+  font-size: clamp(34px, 3.4vw, 52px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+.w-text p { margin-top: 10px; text-wrap: pretty; }
+.w-text a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 4px;
+  font-weight: 600;
+  text-underline-offset: 5px;
   pointer-events: auto;
-  animation: w-rise 0.4s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
-@keyframes w-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
+@keyframes w-in {
+  from { opacity: 0; transform: translateY(14px); }
 }
-.w-panel h3 {
-  margin: 0 0 0.1rem;
-  font-family: var(--display);
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
+
+.w-go {
+  position: absolute;
+  z-index: 3;
+  bottom: 34px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-.w-panel .meta {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 0.7rem;
-}
-.w-panel p,
-.w-panel li {
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: var(--fg-muted);
-}
-.w-panel p {
-  margin: 0 0 0.6rem;
-}
-.w-panel ul {
-  margin: 0;
-  padding-left: 1.1rem;
-}
-.w-panel li {
-  margin-bottom: 0.35rem;
+.w-go { left: 32px; }
+.w-text.left ~ .w-go { left: auto; right: 6vw; }
+.w-back {
+  min-height: 52px;
+  padding: 0 18px;
+  font-weight: 500;
+  order: 1;
 }
 
 .w-hint {
-  bottom: 1.2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  color: var(--fg-muted);
-  opacity: 0.85;
-  white-space: nowrap;
-  text-shadow: 0 1px 8px rgba(245, 244, 241, 0.95);
+  position: absolute;
+  z-index: 2;
+  left: 32px;
+  bottom: 100px;
+  font-size: 16px;
+  pointer-events: none;
+}
+.w-hint .taps { display: none; }
+@media (pointer: coarse) {
+  .w-hint .taps { display: inline; }
+  .w-hint .keys { display: none; }
 }
 
-/* ---------- entry gate ---------- */
-.w-gate {
+.w-said {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: max-content;
+  max-width: min(26vw, 340px);
+  font-size: clamp(19px, 1.6vw, 24px);
+  line-height: 1.25;
+  text-align: center;
+  text-wrap: balance;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease-out;
+}
+.w-said.on { opacity: 1; }
+.w-said::before {
+  content: attr(data-who);
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.w-wait {
+  position: absolute;
+  right: 32px;
+  bottom: 34px;
+  font-size: 16px;
+  animation: w-in 0.4s 1.2s both;
+}
+
+.w-places {
+  position: fixed;
+  inset: 62px 24px auto auto;
+  margin: 0;
+  padding: 10px;
+  border: 0;
+  border-radius: 14px;
+  background: #0b2a45;
+  color: var(--ink);
+  text-shadow: none;
+}
+.w-places ul { list-style: none; margin: 0; padding: 0; }
+.w-places button {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 20px 0 14px;
+  border-radius: 8px;
+  text-align: left;
+  font-size: 17px;
+}
+.w-places [aria-current] { font-weight: 600; background: #17435f; }
+
+@media (hover: hover) {
+  .w-top a:hover, .w-top button:hover, .w-back:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .w-places button:hover { background: #17435f; }
+}
+
+.w-flat {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+  padding: 32px;
+}
+.w-flat h1 { font-size: clamp(34px, 5vw, 60px); line-height: 1.05; letter-spacing: -0.03em; font-weight: 600; max-width: 14em; }
+.w-flat p { max-width: 34em; }
+
+.world-boot {
   position: fixed;
   inset: 0;
-  z-index: 40;
   display: grid;
   place-items: center;
-  background: linear-gradient(160deg, #eaf1f6 0%, #dfe9f2 100%);
-  animation: w-fade 0.5s ease both;
-}
-@keyframes w-fade {
-  from {
-    opacity: 0;
-  }
-}
-.w-gate-inner {
-  text-align: center;
-  padding: 2rem;
-  max-width: 36rem;
-}
-.w-gate h1 {
-  font-family: var(--display);
-  font-size: clamp(2rem, 6vw, 3.2rem);
-  font-weight: 660;
-  letter-spacing: -0.035em;
-  line-height: 1.05;
-  margin: 0 0 0.8rem;
-  text-wrap: balance;
-}
-.w-gate p {
-  color: var(--fg-muted);
-  margin: 0 0 1.7rem;
-  line-height: 1.6;
-  text-wrap: pretty;
-}
-.w-enter {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  font-weight: 600;
-  background: var(--accent);
-  color: #fcfbf9;
-  border: 0;
-  border-radius: 7px;
-  padding: 0.8rem 1.6rem;
-  cursor: pointer;
-}
-.w-enter:active {
-  transform: scale(0.97);
-}
-.w-keys {
-  margin-top: 1.4rem;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 0.68rem;
-  letter-spacing: 0.08em;
-  color: var(--fg-muted);
-}
-.w-fallback {
-  margin-top: 1.8rem;
-  padding-top: 1.2rem;
-  border-top: 1px solid var(--border);
-  font-size: 0.8rem;
-  color: var(--fg-muted);
-}
-.w-fallback a {
-  color: var(--accent);
+  background: linear-gradient(#06142a, #0d3a5c 50%, #2b8094);
+  color: #f2f9ff;
+  font: 500 18px 'Bricolage Grotesque', system-ui, sans-serif;
 }
 
-@media (max-width: 700px) {
-  .w-nav {
-    top: auto;
-    bottom: 1rem;
-    left: 1rem;
-    right: 1rem;
-    max-width: none;
-    justify-content: center;
-  }
-  .w-hint {
-    display: none;
-  }
-  .w-panel {
-    left: 1rem;
-    right: 1rem;
-    bottom: 4.6rem;
-    width: auto;
-    max-height: 40vh;
-  }
-  .w-talk {
-    bottom: 8.6rem;
-  }
+@media (max-width: 760px) and (min-height: 481px) {
+  .w::before { height: 210px; }
+  .w-top { padding: 8px 18px; font-size: 15px; }
+  .w-top nav { gap: 16px; }
+  .w-gate { left: 18px; right: 18px; top: 76px; max-width: none; }
+  .w-gate p { margin: 12px 0 18px; }
+  .w .w-text { left: 18px; right: 18px; width: auto; bottom: 88px; }
+  .w-text { font-size: 16px; line-height: 1.4; }
+  .w-text h2 { font-size: 32px; }
+  .w .w-go, .w-text.left ~ .w-go { left: 18px; right: 18px; bottom: 22px; }
+  .w-go .w-btn { flex: 1; justify-content: center; }
+  .w-back { order: -1; }
+  .w-hint { left: 18px; bottom: 88px; }
+  .w-said { left: 18px; right: 18px; top: 66px; width: auto; max-width: none; font-size: 20px; text-align: left; }
+  .w-wait { left: 18px; right: auto; bottom: 26px; }
+  .w-places { inset: 56px 12px auto auto; }
+}
+
+/* a phone on its side */
+@media (max-height: 480px) {
+  .w-top { padding-block: 4px; }
+  .w .w-text { bottom: 14px; width: min(340px, 40vw); font-size: 15px; line-height: 1.35; }
+  .w-text h2 { font-size: 28px; }
+  .w-text p { margin-top: 4px; }
+  .w .w-go { bottom: 14px; }
+  .w-said { font-size: 17px; }
+  .w .w-btn { min-height: 46px; padding-inline: 20px; }
+  .w-gate { top: 60px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .w-panel,
-  .w-gate {
-    animation: none;
-  }
-  .w-talk {
-    transition: opacity 0.2s ease;
-  }
+  .w-text, .w-wait { animation: none; }
+  .w .w-btn { transition: none; }
 }
