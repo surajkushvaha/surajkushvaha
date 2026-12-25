@@ -19,27 +19,26 @@ export default function CommandPalette({ open, onClose, onToggleTheme }: Props) 
   const inputRef = useRef<HTMLInputElement>(null)
 
   const commands = useMemo<Command[]>(() => {
-    const go = (id: string) => () => {
+    const visit = (url: string) => () => {
       onClose()
-      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
+      window.location.assign(url)
     }
     const openUrl = (url: string) => () => {
       onClose()
       window.open(url, '_blank', 'noopener')
     }
     return [
-      { group: 'Navigate', label: 'About', hint: 'section', action: go('about') },
-      { group: 'Navigate', label: 'Experience', hint: 'section', action: go('experience') },
-      { group: 'Navigate', label: 'Projects', hint: 'section', action: go('projects') },
-      { group: 'Navigate', label: 'Contact', hint: 'section', action: go('contact') },
+      { group: 'Go to', label: 'Home', action: visit('/') },
+      { group: 'Go to', label: 'The world', action: visit('/world') },
+      { group: 'Go to', label: 'Work', action: visit('/work') },
+      { group: 'Go to', label: 'Contact', action: visit('mailto:suraj04patel@gmail.com') },
       { group: 'Links', label: 'GitHub - surajkushvaha', hint: '↗', action: openUrl('https://github.com/surajkushvaha') },
       { group: 'Links', label: 'GitHub - thanksforfree (experiments)', hint: '↗', action: openUrl('https://github.com/thanksforfree') },
       { group: 'Links', label: 'LinkedIn', hint: '↗', action: openUrl('https://www.linkedin.com/in/surajkushvaha') },
       { group: 'Links', label: 'itch.io - theworstgamecompany', hint: '↗', action: openUrl('https://theworstgamecompany.itch.io') },
-      { group: 'Links', label: 'Email', hint: '↗', action: openUrl('mailto:suraj04patel@gmail.com') },
       {
         group: 'Theme',
-        label: 'Toggle dark / light mode',
+        label: 'Switch between night and dawn',
         action: () => {
           onToggleTheme()
           onClose()
