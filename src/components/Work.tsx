@@ -66,8 +66,8 @@ export default function Work({ dark, toggle }: Props) {
       <main ref={root}>
         <div className="hero">
           <picture>
-            <source media="(max-width: 760px)" srcSet={`/art/${sky}-tall.webp`} />
-            <img src={`/art/${sky}.webp`} width={2400} height={1200} alt="" fetchPriority="high" />
+            <source media="(max-width: 760px)" srcSet={`/stills/${sky}-tall.webp`} />
+            <img src={`/stills/${sky}.webp`} width={2400} height={1200} alt="" fetchPriority="high" />
           </picture>
           <div className="wrap">
             <h1>Everything I&apos;ve built</h1>
@@ -92,7 +92,7 @@ export default function Work({ dark, toggle }: Props) {
         </section>
 
         <a className="door" href="/world">
-          <img src="/art/chain.webp" width={2400} height={1120} alt="Grassy islands floating at night, joined by stepping stones, with a project standing on each" loading="lazy" />
+          <img src="/stills/chain.webp" width={2400} height={1120} alt="Grassy islands floating at night, joined by stepping stones, with a project standing on each" loading="lazy" />
           <span className="btn">Walk through it in 3D</span>
         </a>
 
