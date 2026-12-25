@@ -24,11 +24,11 @@ I build production frontends and backend services for a living, and stranger thi
 
 ## 🏢 Ventures
 
-The things I build at night now live under one roof: **[Sykomess](https://sykomess.com)** &mdash; *creative technology, powered by AI* &mdash; a brand of **Kiraav Ventures**.
+The things I build at night now live under one roof: **[Sykomess](https://sykomess.com)**, *creative technology, powered by AI*. It is a brand of **Kiraav Ventures**.
 
 ```mermaid
 flowchart TD
-    K["🏛️  Kiraav Ventures<br/><sub>parent company · Rajkot, India</sub>"]
+    K["🏛️  Kiraav Ventures<br/><sub>parent company</sub>"]
     S["⚙️  Sykomess<br/><sub>creative technology, powered by AI</sub>"]
     K --> S
     S --> A["🖥️  Atelier"]
@@ -47,7 +47,7 @@ flowchart TD
     class R,J soon
 ```
 
-**Kiraav Ventures** is the parent company (Rajkot, India). **[Sykomess](https://sykomess.com)** is its creative-technology studio: **[Atelier](https://atelier.sykomess.com)** (the native Windows workspace for Claude Code) and **[StreamMess](https://streammess.sykomess.com)** ship today, alongside the interactive series **The Last Frame**, with **RevidGen** and **Jessica** on the way.
+**Kiraav Ventures** is the parent company. **[Sykomess](https://sykomess.com)** is its creative-technology studio: **[Atelier](https://atelier.sykomess.com)** (the native Windows workspace for Claude Code) and **[StreamMess](https://streammess.sykomess.com)** ship today, alongside the interactive series **The Last Frame**, with **RevidGen** and **Jessica** on the way.
 
 <br>
 
@@ -74,7 +74,7 @@ flowchart TD
 | 📡 **[StreamMess](https://streammess.sykomess.com)** *(Sykomess)* | A live streaming and recording studio for Windows. Wide and vertical video from one scene, in native C++ |
 | 🖥️ **[Atelier](https://atelier.sykomess.com)** *(Sykomess)* | The native Windows workspace for Claude Code: parallel sessions, approval over every change. C++ and Dear ImGui |
 | 🎬 **RevidGen** *(Sykomess · soon)* | An idea, a script or a recording in, an edited video out. You approve the script first |
-| 🎭 **Jessica** *(Sykomess · soon)* | A made-up streamer who reads the chat, answers out loud, and moves while she talks |
+| 🎭 **Jessica** *(Sykomess · soon)* | An autonomous AI VTuber with a real-time 3D avatar. She reads live chat and talks back |
 | 🏗️ **ProjectArch** *(private)* | Draw your land on a map, answer a few questions, pick a floor plan, then walk around it in 3D |
 | 💽 **Disk Analyzer** | See what fills your disk, clear old caches, manage packages. One small native Windows app in C++ |
 | 🔎 **[RepoLens](https://repo-lens-one.vercel.app)** | Explore any GitHub codebase as a living, interactive map: paste a repo, fly through its architecture, and ask questions in plain language (Next.js + Vercel AI SDK). [Live](https://repo-lens-one.vercel.app) · [Code](https://github.com/surajkushvaha/RepoLens) |
