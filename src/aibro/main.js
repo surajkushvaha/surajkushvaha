@@ -200,8 +200,9 @@ function frame(ms) {
   for (const p of rain) { const span = H + 80, py = span - ((p.y * span + drift * p.z + y * p.z * .55) % span) - 40, z = (phone ? 13 : 18) * (p.z + .5); g.save(); const RY = f > .02 ? py : H - py, dx = p.x * W - ptr.x, dy = RY - ptr.y, dd = Math.hypot(dx, dy) || 1, ps = Math.exp(-dd * dd / 14000) * 90; g.translate(p.x * W + dx / dd * ps - ox * p.z * 14, RY + dy / dd * ps); g.rotate(p.r + (still ? 0 : now * .3 * (p.r - 3) * .3)); g.globalAlpha = RA * (.35 + p.z * .65) * (p.x > (phone ? 0 : .34) ? mix(1, .28, f) : 1); g.font = `500 ${z}px "Sometype Mono", monospace`; g.fillText(p.c, 0, 0); g.restore() }
   g.globalAlpha = 1
   const brk = cl(y / (H * .95))
-  if (brk < 1) slab(g, cx, top - y * .12, brk, crack, H)
-  if (back > 0) slabDawn(g, W / 2, endY, 1 - sm(endTop - H * .7, endTop - H * .02, y), 0, H)
+  // both always run: a clod that has let go finishes its fall even after you have scrolled past
+  slab(g, cx, top - y * .12, y / (H * .95), crack, H, dt, still)
+  slabDawn(g, W / 2, endY, 1 - sm(endTop - H * .7, endTop - H * .02, y) + Math.max(0, (endTop - H * .7 - y) / H), 0, H, dt, still)
   // the two of them, sitting, falling, landing
   const s = u * mix(mix(1, phone ? .36 : .74, f), Math.min(phone ? .66 : .64, (endY - linksY() - 6) / (u * 272 * 1.3)), back) * zoom * cam.z, S = s * 272, bob = still ? 0 : Math.sin(now * .9) * 14 * air
   const px = mix(mix(cx - .42 * S, phone ? 46 : W * .19 - .34 * S, f), W / 2 - .42 * S, back) + cam.x * S, py = mix(mix(top, phone ? H - 96 : H * .5, f), endY, back) + bob, qx = px + .84 * S
