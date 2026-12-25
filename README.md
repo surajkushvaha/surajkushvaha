@@ -22,6 +22,35 @@ I build production frontends and backend services for a living, and stranger thi
 
 <br>
 
+## 🏢 Ventures
+
+The things I build at night now live under one roof: **[Sykomess](https://sykomess.com)** &mdash; *creative technology, powered by AI* &mdash; a brand of **Kiraav Ventures**.
+
+```mermaid
+flowchart TD
+    K["🏛️  Kiraav Ventures<br/><sub>parent company · Rajkot, India</sub>"]
+    S["⚙️  Sykomess<br/><sub>creative technology, powered by AI</sub>"]
+    K --> S
+    S --> A["🖥️  Atelier"]
+    S --> M["📡  StreamMess"]
+    S --> L["🎞️  The Last Frame<br/><sub>Sykomess Originals</sub>"]
+    S --> R["🎬  RevidGen<br/><sub>in the works</sub>"]
+    S --> J["🎭  Jessica<br/><sub>in the works</sub>"]
+
+    classDef parent fill:#1e1b4b,stroke:#7c3aed,stroke-width:2px,color:#ffffff;
+    classDef studio fill:#2e1f4d,stroke:#a78bfa,stroke-width:2px,color:#ffffff;
+    classDef prod fill:#0c3a46,stroke:#2a8580,stroke-width:1.5px,color:#eafff6;
+    classDef soon fill:#0c3a46,stroke:#2a8580,stroke-width:1.5px,color:#9fd9cf,stroke-dasharray:5 3;
+    class K parent
+    class S studio
+    class A,M,L prod
+    class R,J soon
+```
+
+**Kiraav Ventures** is the parent company (Rajkot, India). **[Sykomess](https://sykomess.com)** is its creative-technology studio: **[Atelier](https://atelier.sykomess.com)** (the native Windows workspace for Claude Code) and **[StreamMess](https://streammess.sykomess.com)** ship today, alongside the interactive series **The Last Frame**, with **RevidGen** and **Jessica** on the way.
+
+<br>
+
 ## Tech Stack
 
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
@@ -42,10 +71,11 @@ I build production frontends and backend services for a living, and stranger thi
 
 | Project | What it is |
 |---|---|
-| 📡 **StreamMess** | A live streaming and recording studio for Windows. Wide and vertical video from one scene, in native C++ |
-| 🎬 **RevidGen** | An idea, a script or a recording in, an edited video out. You approve the script first |
+| 📡 **[StreamMess](https://streammess.sykomess.com)** *(Sykomess)* | A live streaming and recording studio for Windows. Wide and vertical video from one scene, in native C++ |
+| 🖥️ **[Atelier](https://atelier.sykomess.com)** *(Sykomess)* | The native Windows workspace for Claude Code: parallel sessions, approval over every change. C++ and Dear ImGui |
+| 🎬 **RevidGen** *(Sykomess · soon)* | An idea, a script or a recording in, an edited video out. You approve the script first |
+| 🎭 **Jessica** *(Sykomess · soon)* | A made-up streamer who reads the chat, answers out loud, and moves while she talks |
 | 🏗️ **ProjectArch** *(private)* | Draw your land on a map, answer a few questions, pick a floor plan, then walk around it in 3D |
-| 🖥️ **Atelier** | A native desktop home for Claude Code, in C++ and Dear ImGui |
 | 💽 **Disk Analyzer** | See what fills your disk, clear old caches, manage packages. One small native Windows app in C++ |
 | 🔎 **[RepoLens](https://repo-lens-one.vercel.app)** | Explore any GitHub codebase as a living, interactive map: paste a repo, fly through its architecture, and ask questions in plain language (Next.js + Vercel AI SDK). [Live](https://repo-lens-one.vercel.app) · [Code](https://github.com/surajkushvaha/RepoLens) |
 | 📄 **[projectK](https://github.com/surajkushvaha/projectK)** | Document management & viewer platform: Angular + NestJS + PDFTron WebViewer, role-based access control |
