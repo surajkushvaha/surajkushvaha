@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route } from 'react-router'
 import Work from './components/Work'
 import CommandPalette from './components/CommandPalette'
 import { useTheme } from './hooks/useTheme'
