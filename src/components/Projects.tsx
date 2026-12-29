@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom'
+import { Link } from 'react-router'
 import { projects, ArrowIcon, type Project } from '../data/content'
 import { useReveal } from '../hooks/useReveal'
 

@@ -21,7 +21,7 @@
     "postprocessing": "^6.39.6",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8",
+    "react-router": "^8.5.5",
     "three": "^0.187.0"
   },
   "devDependencies": {
