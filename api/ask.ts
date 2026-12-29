@@ -77,9 +77,33 @@ type Msg = { role: 'user' | 'assistant'; content: string }
 
 export const config = { runtime: 'edge' }
 
+// The home page asks once per section, so a normal visit stays well below this.
+// Counters live in memory, so each edge instance counts separately; use a
+// shared store such as Redis for a strict limit.
+const WINDOW_MS = 60_000
+const MAX_REQUESTS = 20
+const hits = new Map<string, { count: number; reset: number }>()
+
+function isRateLimited(req: Request): boolean {
+  const ip = req.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'local'
+  const now = Date.now()
+  if (hits.size > 5000) {
+    for (const [k, h] of hits) if (now > h.reset) hits.delete(k)
+  }
+  const hit = hits.get(ip)
+  if (!hit || now > hit.reset) {
+    hits.set(ip, { count: 1, reset: now + WINDOW_MS })
+    return false
+  }
+  return ++hit.count > MAX_REQUESTS
+}
+
 export default async function handler(req: Request): Promise<Response> {
   if (req.method !== 'POST') {
     return json({ error: 'Use POST.' }, 405)
+  }
+  if (isRateLimited(req)) {
+    return json({ error: 'Cuty needs a minute. Try again shortly.' }, 429)
   }
 
   const key = process.env.OLLAMA_API_KEY
